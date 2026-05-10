@@ -1,0 +1,157 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+body {
+  font-family: "Poppins", sans-sarif;
+  background: #fff5f7;
+  color: #333;
+  overflow-x: hidden;
+}
+.hero {
+  height: 100vh;
+  background: linear-gradient(rgba(214,51,132,0.5), rgba(214,51,132,0.5)), url("https://images.unsplash.com/photo-1518199266791-5375a83190b7?q=80&w=1200&auto=format&fit=crop");
+  
+  background-size: cover;
+  background-position: center;
+  
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  
+  text-align: center;
+  padding: 20px;
+  position: relative;
+}
+.overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(0,0,0,0.2);
+}
+.hero-content {
+  position: relative;
+  z-index: 2;
+  max-width: 700px;
+  animation: fadeIn 0.2s ease;
+}
+.hero-content h1 {
+  font-size: 3rem;
+  color: white;
+  margin-bottom: 20px;
+  text-shadow: 0 5px 10px rgba(0,0,0,0.3  );
+}
+.hero-content p{
+  color: white;
+  font-size: 1.1rem;
+  line-height: 1.8;
+  margin-bottom: 30px;
+}
+#messageBtn {
+  border: none;
+  outline: none;
+  padding: 14px 28px;
+  border-radius: 50px;
+  background: white;
+  color: #d63384;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.3s ;
+}
+#messageBtn:hover {
+  transform: scale(1.05);
+  background: #ffe3ec;
+}
+.message-section {
+  padding: 80px 20px;
+  display: none;
+  justify-content: center;
+}
+.message-card{
+  width: 100%;
+  max-width: 800px;
+  background: white;
+  padding: 40px;
+  border-radius: 25px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+
+  opacity: 0;
+  transform: translateY(40px);
+}
+.message-card h2 {
+  color: #d63384;
+  margin-bottom: 25px;
+  text-align: center;
+  font-size: 2rem;
+}
+#messageText {
+  line-height: 1.5;
+  font-size: 1rem;
+  color: #555;
+}
+
+.heart{
+  position: fixed;
+  top: -10px;
+  animation: fall 5s linear forwards;
+  pointer-events: none;
+  z-index: 999;
+}
+.show{
+  opacity: 1;
+  transform: translateY(0);
+  transition: 0.8s ease;
+}
+.glow{
+  box-shadow: 0 0 20px rgba(214,51,132,0.6);
+}
+@keyframes fall{
+
+  to{
+    transform: translateY(110vh);
+    opacity: 0;
+  }
+
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(60px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media(max-width: 768px) {
+  .hero-content h1 {
+    font-size: 2.2rem;
+  }
+  .hero-content p {
+    font-size: 1rem;
+  }
+  .message-card {
+    padding: 30px 20px;
+  }
+  .message-card h2 {
+    font-size: 1.6rem;
+  }
+  #messageText {
+    font-size: 0.95rem;
+    line-height: 1.5rem;
+  }
+}
